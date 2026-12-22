@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin', '/api/', '/dashboard', '/login'],
+        disallow: ['/admin', '/api/', '/dashboard', '/login', '/verify'],
       },
     ],
     sitemap: 'https://icchai.com/sitemap.xml',
