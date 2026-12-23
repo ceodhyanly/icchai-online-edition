@@ -17,6 +17,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   if (key !== ADMIN_KEY) return <AccessDenied />
 
   const users = await prisma.user.findMany({ orderBy: { createdAt: 'desc' } })
+  const signups = await prisma.updateSignup.findMany({ orderBy: { createdAt: 'desc' } })
 
   const total = users.length
   const byAttendance: Record<string, number> = {}
@@ -102,6 +103,37 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
               </div>
             ))}
             {Object.keys(byGender).length === 0 && <p style={{ fontSize: 13, color: 'var(--muted)' }}>No registrations yet</p>}
+          </div>
+        </div>
+
+        {/* ICCH-AI 2027 update sign-ups */}
+        <div style={{ marginBottom: 48, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: 28 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, flexWrap: 'wrap', marginBottom: 20 }}>
+            <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--muted)' }}>
+              ICCH-AI 2027 update sign-ups · {signups.length}
+            </p>
+            <a href={`/api/admin/updates?key=${encodeURIComponent(key ?? '')}`} className="btn btn-outline" style={{ fontSize: 13, padding: '8px 16px' }}>Download CSV</a>
+          </div>
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+              <thead>
+                <tr>{['Date', 'Email', 'Name', 'Role', 'Interest'].map(h => (
+                  <th key={h} style={{ textAlign: 'left', padding: '8px 10px', borderBottom: '1px solid var(--border)', color: 'var(--muted)', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{h}</th>
+                ))}</tr>
+              </thead>
+              <tbody>
+                {signups.map(s => (
+                  <tr key={s.id}>
+                    <td style={{ padding: '8px 10px', borderBottom: '1px solid var(--border)', whiteSpace: 'nowrap' }}>{s.createdAt.toISOString().slice(0, 10)}</td>
+                    <td style={{ padding: '8px 10px', borderBottom: '1px solid var(--border)' }}>{s.email}</td>
+                    <td style={{ padding: '8px 10px', borderBottom: '1px solid var(--border)' }}>{s.name ?? ''}</td>
+                    <td style={{ padding: '8px 10px', borderBottom: '1px solid var(--border)' }}>{s.role ?? ''}</td>
+                    <td style={{ padding: '8px 10px', borderBottom: '1px solid var(--border)' }}>{s.interest ?? ''}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {signups.length === 0 && <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 12 }}>No sign-ups yet</p>}
           </div>
         </div>
 

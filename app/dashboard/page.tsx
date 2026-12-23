@@ -120,8 +120,8 @@ export default async function DashboardPage() {
               <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: 20 }}>Resources</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <Link href="/schedule" className="btn btn-outline" style={{ justifyContent: 'center', fontSize: 13 }}>View Full Schedule</Link>
-                <Link href="/#institutions" className="btn btn-outline" style={{ justifyContent: 'center', fontSize: 13 }}>Partner Institutions</Link>
-                <Link href="/#pillars" className="btn btn-outline" style={{ justifyContent: 'center', fontSize: 13 }}>Conference Pillars</Link>
+                <Link href="/2026#partners" className="btn btn-outline" style={{ justifyContent: 'center', fontSize: 13 }}>Partner Institutions</Link>
+                <Link href="/2026#pillars" className="btn btn-outline" style={{ justifyContent: 'center', fontSize: 13 }}>Conference Pillars</Link>
               </div>
             </div>
           </div>

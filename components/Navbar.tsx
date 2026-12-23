@@ -1,16 +1,15 @@
 'use client'
 
 import Link from 'next/link'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 
 const links = [
-  { href: '/#partners', label: 'Partners' },
   { href: '/#about', label: 'About' },
-  { href: '/#pillars', label: 'Pillars' },
-  { href: '/inaugural', label: 'Inaugural' },
-  { href: '/schedule', label: 'Schedule' },
-  { href: '/#speakers', label: 'Speakers' },
-  { href: '/#organizers', label: 'Organizers' },
+  { href: '/#directions', label: 'Directions' },
+  { href: '/#cfp', label: 'Call for Proposals' },
+  { href: '/#fees', label: 'Fees' },
+  { href: '/#sponsor', label: 'Sponsor' },
+  { href: '/2026', label: '2026' },
 ]
 
 const societyLink = { href: '/society', label: 'Society' }
@@ -18,16 +17,6 @@ const societyLink = { href: '/society', label: 'Society' }
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const [regOpen, setRegOpen] = useState(false)
-  const regRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const close = (e: MouseEvent) => {
-      if (regRef.current && !regRef.current.contains(e.target as Node)) setRegOpen(false)
-    }
-    document.addEventListener('mousedown', close)
-    return () => document.removeEventListener('mousedown', close)
-  }, [])
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 48)
@@ -65,14 +54,14 @@ export default function Navbar() {
             color: wordmarkPrimary, lineHeight: 1,
             transition: 'color 0.35s',
           }}>
-            ICCH-AI <span style={{ color: wordmarkAccent }}>2026</span>
+            ICCH-AI <span style={{ color: wordmarkAccent }}>2027</span>
           </span>
           <span style={{
             fontSize: 9.5, fontWeight: 500, letterSpacing: '0.1em',
             textTransform: 'uppercase', color: wordmarkSub, lineHeight: 1,
             transition: 'color 0.35s',
           }}>
-            Contemplative HealthTech and AI
+            Contemplative AI
           </span>
         </Link>
 
@@ -109,32 +98,9 @@ export default function Navbar() {
             onMouseEnter={e => (e.currentTarget.style.color = linkHoverColor)}
             onMouseLeave={e => (e.currentTarget.style.color = linkColor)}
           >Sign in</Link>
-          <div ref={regRef} style={{ position: 'relative' }}>
-            <button
-              onClick={() => setRegOpen(o => !o)}
-              className="btn btn-teal"
-              style={{ padding: '10px 20px', fontSize: 13, border: 'none', cursor: 'pointer' }}
-              aria-expanded={regOpen}
-            >
-              Join ISCHT
-            </button>
-            {regOpen && (
-              <div style={{
-                position: 'absolute', right: 0, top: 'calc(100% + 10px)', width: 340,
-                background: '#ffffff', border: '1px solid rgba(26,12,8,0.12)', borderRadius: 8,
-                boxShadow: '0 12px 36px rgba(26,12,8,0.14)', padding: 10, display: 'flex', flexDirection: 'column', gap: 6,
-              }}>
-                <Link href="/register" onClick={() => setRegOpen(false)} style={{ display: 'block', padding: '14px 16px', borderRadius: 6, textDecoration: 'none', color: '#1A0C08' }}>
-                  <div style={{ fontWeight: 700, fontSize: 14 }}>ISCHT Founding Membership</div>
-                  <div style={{ fontSize: 12.5, color: '#6E5A4E', marginTop: 4, lineHeight: 1.5 }}>Free to join. Conference registration is closed.</div>
-                </Link>
-                <div style={{ display: 'block', padding: '14px 16px', borderRadius: 6, color: '#1A0C08', opacity: 0.55, cursor: 'not-allowed' }}>
-                  <div style={{ fontWeight: 700, fontSize: 14 }}>Attend the conference</div>
-                  <div style={{ fontSize: 12.5, color: '#6E5A4E', marginTop: 4, lineHeight: 1.5 }}>Registration closed.</div>
-                </div>
-              </div>
-            )}
-          </div>
+          <Link href="/#updates" className="btn btn-teal" style={{ padding: '10px 20px', fontSize: 13 }}>
+            Get updates
+          </Link>
         </div>
 
         {/* Mobile hamburger */}
@@ -178,8 +144,7 @@ export default function Navbar() {
           }}>{societyLink.label}</Link>
           <hr style={{ border: 'none', borderTop: '1px solid rgba(26,12,8,0.09)' }} />
           <Link href="/login" className="btn btn-outline" style={{ textAlign: 'center', justifyContent: 'center' }} onClick={() => setOpen(false)}>Sign in</Link>
-          <Link href="/register" className="btn btn-teal" style={{ textAlign: 'center', justifyContent: 'center' }} onClick={() => setOpen(false)}>Join ISCHT — Free</Link>
-          <span className="btn btn-outline" style={{ textAlign: 'center', justifyContent: 'center', opacity: 0.55, cursor: 'not-allowed' }}>Conference registration closed</span>
+          <Link href="/#updates" className="btn btn-teal" style={{ textAlign: 'center', justifyContent: 'center' }} onClick={() => setOpen(false)}>Get ICCH-AI 2027 updates</Link>
         </div>
       )}
 

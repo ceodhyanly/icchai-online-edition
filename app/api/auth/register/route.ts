@@ -40,14 +40,14 @@ const ALLOWED_ATTENDANCE = ['both', 'day1', 'day2']
 const ALLOWED_GENDERS = ['Male', 'Female', 'Other']
 const ALLOWED_MODES = ['online', 'offline']
 
-// Conference attendee registration is closed; this endpoint now only serves
-// the ISCHT Founding Membership flow on /register (same account pipeline).
-const REGISTRATION_OPEN = true
+// ICCH-AI 2026 registration and ISCHT Founding Membership are both closed.
+// ICCH-AI 2027 registration opens February 2027 (paid, provisional -> confirmed).
+const REGISTRATION_OPEN = false
 
 export async function POST(req: NextRequest) {
   try {
     if (!REGISTRATION_OPEN) {
-      return NextResponse.json({ error: 'Registration is closed.' }, { status: 403 })
+      return NextResponse.json({ error: 'Registration for ICCH-AI 2027 opens in February 2027.' }, { status: 403 })
     }
     const ip = (req.headers.get('x-forwarded-for') ?? '127.0.0.1').split(',')[0].trim()
     const { allowed } = rateLimit(`register:${ip}`, 5, 60 * 60 * 1000)

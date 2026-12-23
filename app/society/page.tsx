@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'ISCHT — International Society for Contemplative Technology',
-  description: 'ISCHT is opening its doors to founding members at ICCH-AI 2026, building Contemplative Technology as a distinct field — integrating contemplative science with AI, biosignal engineering and digital health to address human suffering.',
+  description: 'ISCHT membership opens February 2027 (Student $25, Regular $100, Institutional $500 per year). Building Contemplative Technology as a distinct field — integrating contemplative science with AI, biosignal engineering and digital health to address human suffering.',
 }
 
 const pillars = [
@@ -53,9 +53,9 @@ export default function SocietyPage() {
             ISCHT exists to establish <strong>Contemplative Technology</strong> as a distinct field of inquiry — the deliberate integration of contemplative science (yoga, prāṇāyāma, meditation, Indian Knowledge Systems) with AI, biosignal engineering and digital health, aimed at a very old problem: human suffering, chronic stress, embodied trauma, burnout. Not a conference add-on — a discipline being built in the open, carrying ICCH-AI&apos;s conversation forward between conferences.
           </p>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <span className="chip chip-teal">Founding Members Welcome</span>
-            <span className="chip">Opening at ICCH-AI 2026</span>
-            <span className="chip">Free to Join Early</span>
+            <span className="chip chip-teal">Membership opens February 2027</span>
+            <span className="chip">Founding membership closed</span>
+            <span className="chip">Members: 25% off ICCH-AI 2027</span>
           </div>
         </div>
       </section>
@@ -66,8 +66,8 @@ export default function SocietyPage() {
           <div className="grid-stat-4">
             {[
               { n: '6', label: 'Focus Areas' },
-              { n: '$0', label: 'Founding Membership' },
-              { n: '$100', label: 'Value in Launch Benefits' },
+              { n: '$25', label: 'Student / year' },
+              { n: '$100', label: 'Regular / year' },
               { n: 'Global', label: 'Reach, Year-Round' },
             ].map((s, i) => (
               <div key={s.label} style={{ padding: '40px 24px', borderRight: i < 3 ? '1px solid var(--border)' : 'none', textAlign: 'center' }}>
@@ -93,7 +93,7 @@ export default function SocietyPage() {
             </p>
           </div>
           <p className="caption" style={{ maxWidth: 620, fontStyle: 'italic' }}>
-            The founding board and leadership roles are taking shape alongside ICCH-AI 2026. Join as a founding member now and you&apos;ll be among the first to know as this comes together.
+            ISCHT grew out of ICCH-AI 2026, where its founding members joined. Paid membership opens in February 2027, alongside ICCH-AI 2027: Contemplative AI.
           </p>
         </div>
       </section>
@@ -118,39 +118,38 @@ export default function SocietyPage() {
       {/* Membership */}
       <section className="section" style={{ borderBottom: '1px solid var(--border)' }}>
         <div className="container">
-          <p className="label" style={{ marginBottom: 16 }}>Membership</p>
-          <h2 className="headline" style={{ marginBottom: 40, maxWidth: 560 }}>Join early, join free</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
-            <div style={{ padding: '32px 30px', borderRadius: 8, border: '2px solid var(--teal-border)', background: 'var(--surface)', position: 'relative' }}>
-              <span className="chip chip-teal" style={{ position: 'absolute', top: -13, left: 26, fontSize: 10.5 }}>Early Bird</span>
-              <p style={{ fontSize: 30, fontWeight: 800, marginTop: 6, marginBottom: 4 }}>
-                Free <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--muted)' }}>during ICCH-AI 2026 registration</span>
-              </p>
-              <ul style={{ fontSize: 13.5, color: 'var(--muted-light)', paddingLeft: 18, marginTop: 16, lineHeight: 2 }}>
-                <li>Founding member status</li>
-                <li>Early access to society resources and research briefings</li>
-                <li>Coupons toward future contemplative healthtech tools</li>
-                <li>Priority invitation once full membership opens</li>
-              </ul>
-            </div>
-            <div style={{ padding: '32px 30px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--surface)' }}>
-              <p style={{ fontSize: 30, fontWeight: 800, marginTop: 6, marginBottom: 4 }}>
-                $100 <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--muted)' }}>USD / year, post-launch</span>
-              </p>
-              <ul style={{ fontSize: 13.5, color: 'var(--muted-light)', paddingLeft: 18, marginTop: 16, lineHeight: 2 }}>
-                <li>Full member benefits</li>
-                <li>Access to the member research library</li>
-                <li>Society events and working groups</li>
-                <li>Voting rights in society matters</li>
-              </ul>
-            </div>
+          <p className="label" style={{ marginBottom: 16 }}>Membership · opens February 2027</p>
+          <h2 className="headline" style={{ marginBottom: 16, maxWidth: 620 }}>ISCHT membership for 2027</h2>
+          <p className="body" style={{ maxWidth: 620, marginBottom: 36 }}>
+            Founding membership (2026) is now closed. Founding members keep their status. Annual membership opens in February 2027.
+          </p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: 20, marginBottom: 32 }}>
+            {[
+              { t: 'Student', p: '$25', n: 'per year' },
+              { t: 'Regular', p: '$100', n: 'per year' },
+              { t: 'Institutional', p: '$500', n: 'per year · 5 members' },
+            ].map((m, i) => (
+              <div key={m.t} style={{ padding: '30px 28px', borderRadius: 8, border: i === 1 ? '2px solid var(--teal-border)' : '1px solid var(--border)', background: 'var(--surface)' }}>
+                <p style={{ fontSize: 13, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: 10 }}>{m.t}</p>
+                <p style={{ fontSize: 34, fontWeight: 800, letterSpacing: '-0.03em', color: 'var(--teal)', lineHeight: 1 }}>{m.p}</p>
+                <p className="caption" style={{ marginTop: 8 }}>{m.n}</p>
+              </div>
+            ))}
           </div>
-
-          <div style={{ marginTop: 28, padding: '18px 22px', borderRadius: 6, background: 'var(--surface-2)', border: '1px solid var(--border)' }}>
-            <p className="caption" style={{ lineHeight: 1.7 }}>
-              <strong style={{ color: 'var(--foreground)' }}>A note on the IDs issued now:</strong> these are provisional Founding Member listings, not legal membership credentials. ISCHT is not yet a formally constituted society — full registration, verification and legal membership formalities will open once it is, after the conference. Founding members who join now simply hold an early, honoured place in that process.
-            </p>
-          </div>
+          <p style={{ fontSize: 13, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: 14 }}>Member benefits</p>
+          <ul style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: 10 }}>
+            {[
+              '25% off any ICCH-AI 2027 registration category',
+              'Access to conference recordings',
+              'Members-only meetings and sessions',
+              'Priority invitations to ISCHT and ICCH-AI events',
+            ].map(b => (
+              <li key={b} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+                <span style={{ marginTop: 7, width: 5, height: 5, borderRadius: '50%', background: 'var(--teal)', flexShrink: 0 }} />
+                <span className="body" style={{ fontSize: 14 }}>{b}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -158,19 +157,19 @@ export default function SocietyPage() {
       <section style={{ padding: '64px 0', background: 'var(--hero-bg)', textAlign: 'center' }}>
         <div className="container">
           <h3 style={{ fontFamily: 'var(--font-playfair), Georgia, serif', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 700, color: '#FFFFFF', marginBottom: 12 }}>
-            Join as a Founding Member — free
+            Be the first to know when membership opens
           </h3>
           <p style={{ fontSize: 14, color: 'rgba(228,232,241,0.7)', marginBottom: 28, maxWidth: 480, marginLeft: 'auto', marginRight: 'auto' }}>
-            ICCH-AI 2026 conference registration is closed, but ISCHT Founding Membership is still open. Full enrolment opens to everyone after ICCH-AI 2026.
+            Sign up for ICCH-AI 2027 updates and we&apos;ll email you when ISCHT membership and conference registration open in February 2027.
           </p>
-          <Link href="/register" className="btn btn-teal" style={{ display: 'inline-flex' }}>
-            Join ISCHT — Founding Membership
+          <Link href="/#updates" className="btn btn-teal" style={{ display: 'inline-flex' }}>
+            Get updates
           </Link>
         </div>
       </section>
 
       <p style={{ textAlign: 'center', padding: '24px 24px', fontSize: 12, color: 'var(--muted)' }}>
-        International Society for Contemplative Technology &middot; Opening to founding members at ICCH-AI 2026 &middot; icchai.com
+        International Society for Contemplative Technology &middot; Membership opens February 2027 &middot; icchai.com
       </p>
     </div>
   )

@@ -31,15 +31,15 @@ export default function LoginPage() {
           <h1 style={{ fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 800, letterSpacing: '-0.025em', marginTop: 24, marginBottom: 8 }}>
             Sign in
           </h1>
-          <p className="body" style={{ fontSize: 15 }}>Access your attendee account — no password needed</p>
+          <p className="body" style={{ fontSize: 15 }}>For ICCH-AI 2026 registrants and ISCHT founding members — no password needed</p>
         </div>
 
         <EmailVerifyStep onVerified={handleVerified} title="Sign in with email" subtitle="Enter your email and we'll send you a one-time code." />
 
         <div style={{ marginTop: 32, display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'center' }}>
           <p style={{ fontSize: 14, color: 'var(--muted)' }}>
-            No account?{' '}
-            <Link href="/register" style={{ color: 'var(--teal)', textDecoration: 'none', fontWeight: 600 }}>Register free</Link>
+            2027 registration opens February 2027.{' '}
+            <Link href="/#updates" style={{ color: 'var(--teal)', textDecoration: 'none', fontWeight: 600 }}>Get updates</Link>
           </p>
           <Link href="/" style={{ fontSize: 13, color: 'var(--muted)', textDecoration: 'none' }}>Return to home</Link>
         </div>
