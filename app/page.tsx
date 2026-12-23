@@ -37,11 +37,8 @@ const features = [
 ]
 
 const fees = [
-  { cat: 'Student', price: 15 },
-  { cat: 'Attendee', price: 25 },
-  { cat: 'Academic', price: 75 },
-  { cat: 'Presenter', price: 100, note: 'accepted proposal' },
-  { cat: 'Start-up Showcase booth', price: 150 },
+  { cat: 'Student', price: 50, note: '50% off · valid student ID' },
+  { cat: 'Everyone else', price: 100, note: 'Attendees, academics, presenters, Innovation Showcase' },
 ]
 
 const tiers = [
@@ -55,9 +52,10 @@ const timeline = [
   { when: 'January 2027', what: 'Theme announced' },
   { when: 'February 2027', what: 'Call for Proposals and registration open' },
   { when: '31 March 2027', what: 'Early-bird discount ends' },
-  { when: 'April – May 2027', what: 'Proposal review and keynote invitations' },
+  { when: '30 June 2027', what: 'Proposal deadline' },
+  { when: '31 July 2027', what: 'Decisions to authors' },
   { when: 'September 2027', what: 'Programme published' },
-  { when: 'To be announced', what: 'ICCH-AI 2027, online' },
+  { when: 'To be announced', what: 'ICCH-AI 2027, online (2 days)' },
 ]
 
 const SPONSOR_MAIL = 'mailto:icchai.dhyanly@gmail.com?subject=ICCH-AI%202027%20sponsorship'
@@ -194,7 +192,7 @@ export default function Home() {
       {/* ─── CALL FOR PROPOSALS ───────────────────────────── */}
       <section id="cfp" className="section" style={{ background: '#16040A', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
         <div className="container">
-          <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#C69232', marginBottom: 16 }}>Call for Proposals · opens February 2027</p>
+          <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#C69232', marginBottom: 16 }}>Call for Proposals · opens February 2027 · deadline 30 June 2027</p>
           <h2 className="headline" style={{ color: '#FFFFFF', marginBottom: 20 }}>Bring your research. Bring your innovation.</h2>
           <p style={{ fontSize: 16, lineHeight: 1.75, color: 'rgba(228,232,241,0.7)', maxWidth: 680, marginBottom: 44 }}>
             Watch this space: the Call for Proposals will be shared in the coming weeks. Every submission chooses one of the four directions.

@@ -20,6 +20,7 @@ export default function RegisterPage() {
             Registration for ICCH-AI 2026 and ISCHT Founding Membership have closed. Registration for ICCH-AI 2027 and ISCHT membership will open in February 2027, together with the Call for Proposals.
           </p>
           <p className="body" style={{ marginBottom: 36 }}>
+            Fees: Students $50 · Everyone else $100.<br />
             Early bird: 20% off when you register by 31 March 2027.
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
