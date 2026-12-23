@@ -347,18 +347,55 @@ export default function Home() {
 
       {/* ─── PARTNERS ─────────────────────────────────────── */}
       <section id="partners" className="section" style={{ background: 'var(--surface)', borderTop: '1px solid var(--border)' }}>
-        <div className="container" style={{ textAlign: 'center' }}>
-          <p className="label" style={{ marginBottom: 32 }}>Organising partners</p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 'clamp(32px, 6vw, 72px)' }}>
+        <div className="container">
+          <p className="label" style={{ marginBottom: 20 }}>Organisers &amp; Institutional Partners</p>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 48, flexWrap: 'wrap', gap: 24 }}>
+            <h2 className="headline" style={{ maxWidth: 520 }}>
+              Convened with leading institutions
+            </h2>
+            <p className="body" style={{ maxWidth: 380 }}>
+              ICCH-AI 2027 is organised and academically anchored by partners spanning India and the United States.
+            </p>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: 16 }}>
             {[
-              { src: '/images/dhyanlylogo-normalized.png', alt: 'Dhyanly (YogaXBiofeedback Pvt Ltd)' },
-              { src: '/images/ucf-normalized.png', alt: 'The India Center, University of Central Florida' },
-              { src: '/images/ndmulogo-removebg-preview.png', alt: 'Notre Dame of Maryland University' },
-            ].map(l => (
-              <Image key={l.src} src={l.src} alt={l.alt} width={180} height={72} style={{ objectFit: 'contain', height: 64, width: 'auto' }} />
+              {
+                name: 'YogaXBiofeedback Pvt Ltd',
+                dept: 'Dhyanly',
+                role: 'Primary Organiser',
+                desc: 'AI-powered software and hardware for mind-body and biofeedback sciences. Developer of wearable biosignal platforms and digital health tools for contemplative practice.',
+                logo: '/images/dhyanlylogo-normalized.png',
+                logoAlt: 'YogaXBiofeedback Pvt Ltd (Dhyanly)',
+              },
+              {
+                name: 'University of Central Florida',
+                dept: 'The India Center',
+                role: 'Convening Institution',
+                desc: "UCF's dedicated centre for India-focused research, education and cultural engagement. Convening academic home for ICCH-AI.",
+                logo: '/images/ucf-normalized.png',
+                logoAlt: 'University of Central Florida',
+              },
+              {
+                name: 'Notre Dame of Maryland University',
+                dept: 'School of Integrative Health (SOIH)',
+                role: 'Institutional Partner',
+                desc: 'Baltimore, MD. Graduate home of accredited yoga therapy and integrative health programs within a liberal-arts tradition.',
+                logo: '/images/ndmulogo-normalized.png',
+                logoAlt: 'Notre Dame of Maryland University',
+              },
+            ].map(inst => (
+              <div key={inst.name} className="hover-cell" style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: 32, display: 'flex', flexDirection: 'column' }}>
+                <div style={{ position: 'relative', width: '100%', height: 96, marginBottom: 20 }}>
+                  <Image src={inst.logo} alt={inst.logoAlt} fill style={{ objectFit: 'contain', objectPosition: 'center' }} unoptimized />
+                </div>
+                <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--teal)', marginBottom: 10 }}>{inst.role}</p>
+                <h3 style={{ fontSize: 17, fontWeight: 700, color: 'var(--foreground)', marginBottom: 4, letterSpacing: '-0.01em' }}>{inst.name}</h3>
+                <p style={{ fontSize: 13, color: 'var(--muted-light)', marginBottom: 10 }}>{inst.dept}</p>
+                <p className="caption" style={{ lineHeight: 1.55 }}>{inst.desc}</p>
+              </div>
             ))}
           </div>
-          <p className="caption" style={{ marginTop: 28 }}>More partners will be announced.</p>
+          <p className="caption" style={{ marginTop: 28, textAlign: 'center' }}>More partners will be announced.</p>
         </div>
       </section>
 
